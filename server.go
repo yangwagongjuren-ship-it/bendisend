@@ -95,6 +95,7 @@ func (s *server) roomHandler() http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /{$}", http.FileServerFS(assets))
 	mux.Handle("GET /app.js", http.FileServerFS(assets))
+	mux.Handle("GET /i18n.js", http.FileServerFS(assets))
 	mux.Handle("GET /rooms.js", http.FileServerFS(assets))
 	mux.Handle("GET /styles.css", http.FileServerFS(assets))
 	mux.Handle("GET /hash/", http.FileServerFS(assets))
@@ -460,3 +461,4 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 		log.Printf("Write response: %v", err)
 	}
 }
+
